@@ -305,6 +305,117 @@ footer.site address{font-style:normal;line-height:1.6;color:var(--on-dark);margi
 footer.site address a{display:inline-flex;min-height:28px;align-items:center}
 footer.site .brand{margin-right:0}
 
+
+/* pass 2 */
+.lang{display:flex;border:1.5px solid rgba(245,241,232,.35);border-radius:999px;padding:3px;gap:2px}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;border-radius:999px;font:700 13px/1 var(--board);letter-spacing:.1em;text-decoration:none;color:var(--on-dark)}
+.lang a[aria-current]{background:var(--on-dark);color:var(--navy)}
+.hero .wrap{position:relative}
+.hero .under{display:block;max-width:600px;margin-top:var(--s5)}
+.hero .tag{font:500 clamp(22px,2vw,28px)/1.25 var(--serif);margin-bottom:var(--s3)}
+.hero .tag em{color:var(--amber)}
+.hero .under .lede{max-width:34em;margin-top:0}
+.hero .under .ctas{margin-top:var(--s4)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:var(--s4);margin:var(--s5) 0 0;padding-top:var(--s4);border-top:1px solid rgba(245,241,232,.15);justify-content:start}
+.stats dt{font:500 32px/1 var(--serif);letter-spacing:-.02em}
+.stats dt span{color:var(--amber);font-size:.6em;vertical-align:.35em;margin-left:2px}
+.stats dd{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--on-dark-2);max-width:9em}
+.ticket{position:absolute;right:var(--gut);bottom:-150px;width:400px;margin:0;z-index:5;background:var(--paper);color:var(--ink);border-radius:14px;transform:rotate(-3deg);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);overflow:visible}
+.tk-top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--amber);color:var(--navy);border-radius:14px 14px 0 0;font:700 12px/1.2 var(--board);letter-spacing:.12em;text-transform:uppercase}
+.tk-main{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px}
+.tk-photo img{width:120px;height:150px;object-fit:cover;border-radius:8px;filter:saturate(.95)}
+.tk-kind{font:700 12px/1 var(--board);letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
+.tk-name{font:500 24px/1.1 var(--serif);letter-spacing:-.01em;margin-top:6px}
+.tk-info dl{margin:12px 0 0}
+.tk-info dl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--rule);font-size:13px}
+.tk-info dt{color:var(--muted);font-weight:500}.tk-info dd{margin:0;font-weight:600;text-align:right}
+.tk-perf{height:0;border-top:2px dashed var(--rule);margin:0 18px;position:relative}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--navy)}
+.tk-perf::before{left:-30px}.tk-perf::after{right:-30px}
+.tk-stub{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px 16px;font:600 13px/1.2 var(--board);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tk-stub a{font:700 17px/1 var(--board);letter-spacing:.04em;color:var(--ink);text-decoration:none;display:inline-flex;min-height:28px;align-items:center}
+.tk-stamp{position:absolute;right:-38px;top:-44px;width:112px;height:112px;color:#C4401F;transform:rotate(14deg);opacity:.88}
+.tk-stamp svg{width:100%;height:100%}
+html.js .ticket{opacity:0;transform:rotate(4deg) translateY(40px)}
+html.ready .ticket{opacity:1;transform:rotate(-3deg);transition:opacity .5s ease .7s,transform 1s var(--spring) .7s}
+.ticker{position:relative;background:var(--navy-2);color:var(--on-dark);overflow:hidden;border-top:1px solid rgba(242,162,12,.25);border-bottom:1px solid rgba(242,162,12,.25)}
+.tk-track{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker.paused .tk-track{animation-play-state:paused}
+.tk-row{display:flex;align-items:center;gap:28px;padding:16px 14px;white-space:nowrap}
+.tk-row span{font:500 20px/1 var(--serif)}
+.tk-row b{color:var(--amber);font-size:10px}
+.tk-pause{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(245,241,232,.4);background:var(--navy);color:var(--on-dark);display:grid;place-items:center;cursor:pointer}
+@keyframes tick{to{transform:translateX(-50%)}}
+.board-sec{padding-top:clamp(120px,14vw,200px)}
+.pf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.pf-list{border-right:1px solid rgba(245,241,232,.1)}
+.board-head{grid-template-columns:minmax(0,1fr) auto 36px}
+.row{grid-template-columns:minmax(0,1fr) auto 36px;width:100%;background:none;border:0;border-bottom:1px solid rgba(245,241,232,.08);font:inherit;text-align:left;cursor:pointer;color:var(--on-dark)}
+.row[aria-selected="true"]{background:rgba(242,162,12,.1);box-shadow:inset 4px 0 0 var(--amber)}
+.row[aria-selected="true"] .go{background:var(--amber);color:var(--navy)}
+.row .what{font-size:clamp(19px,1.7vw,24px)}
+.row .flap{width:24px;height:34px;font-size:22px;line-height:34px}
+.row .flap.sp{width:8px}
+.pf-panels{position:relative}
+.panel-b{display:flex;flex-direction:column}
+.panel-b[hidden]{display:none}
+.panel-b:focus-visible{outline-offset:-3px}
+.panel-b{scroll-margin-top:84px}
+.pb-pic{position:relative;aspect-ratio:16/8;overflow:hidden}
+.pb-pic img{width:100%;height:100%;object-fit:cover}
+.pb-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(9,12,31,.95))}
+.pb-body{padding:0 28px 28px;margin-top:-56px;position:relative;z-index:1}
+.pb-body h3{font:500 clamp(26px,2.4vw,34px)/1.1 var(--serif);letter-spacing:-.015em}
+.pb-clock{display:block;margin-top:12px}
+.pb-clock .flap{width:30px;height:42px;font-size:28px;line-height:42px}
+.pb-body dl{margin:20px 0 0;display:grid;gap:14px}
+.pb-body dt{font:700 13px/1.2 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--amber)}
+.pb-body dd{margin:4px 0 0;color:var(--on-dark-2);line-height:1.55}
+.pb-links{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
+.pb-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,241,232,.3);text-decoration:none;font-size:14px;font-weight:600;color:var(--on-dark)}
+.pb-links a:hover{border-color:var(--amber);color:var(--amber)}
+.pb-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.story{background:#0A0E24}
+.st-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.st-photo{margin:0;position:relative}
+.st-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px rgba(242,162,12,.3)}
+.st-photo figcaption{margin-top:12px;font:600 13px/1.3 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--on-dark-2)}
+.st-copy>p.st-quote{margin:var(--s5) 0 0;padding-left:20px;border-left:3px solid var(--amber);color:var(--on-dark);max-width:none;font:500 italic clamp(22px,2.2vw,28px)/1.3 var(--serif);color:var(--on-dark)}
+.st-copy>p{margin-top:var(--s4);max-width:36em;color:var(--on-dark-2)}
+.st-copy a{color:var(--amber);font-weight:600;display:inline-flex;min-height:28px;align-items:center}
+.tl{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(245,241,232,.2)}
+.tl li{position:relative;padding-top:40px}
+.tl li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#0A0E24;border:2px solid rgba(245,241,232,.6)}
+.tl li.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 6px rgba(242,162,12,.2)}
+.tl-k{font:700 13px/1.2 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--amber)}
+.tl h3{font:500 22px/1.15 var(--serif);margin-top:8px}
+.tl p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--on-dark-2)}
+@media (max-width:1180px){.ticket{width:340px;right:var(--gut);bottom:-120px}.tk-main{grid-template-columns:96px 1fr}.tk-photo img{width:96px;height:120px}}
+@media (max-width:980px){
+  .lang{display:none}
+  .ticket{position:relative;right:auto;bottom:auto;width:auto;max-width:440px;margin:var(--s5) 0 0}
+  .board-sec{padding-top:var(--s7)}
+  .pf{grid-template-columns:1fr}
+  .pf-list{border-right:0;border-bottom:1px solid rgba(245,241,232,.1)}
+  .row{grid-template-areas:none;grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
+  .row .what{grid-area:auto}.row .flaps{grid-area:auto}.row .go{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-grid{grid-template-columns:1fr}
+  .st-photo{max-width:280px}
+  .tl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:0 var(--gut) 8px;scroll-padding-inline:var(--gut)}
+  .tl li{scroll-snap-align:start}
+  .tl::before{left:var(--gut);right:auto;width:calc(72% * 5)}
+}
+@media (max-width:560px){
+  .row .flap{width:20px;height:28px;font-size:18px;line-height:28px}
+  .row .what{font-size:18px}
+  .pb-body{padding:0 18px 22px}
+  .tk-stamp{right:-8px;top:-36px;width:84px;height:84px}
+  .tk-row span{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}html.js .ticket{opacity:1!important;transform:rotate(-3deg)!important;transition:none!important}}
+
 /* running folio */
 .folio{position:fixed;left:28px;top:50%;transform:translate(-50%,-50%) rotate(-90deg) translateY(50%);transform-origin:center;white-space:nowrap;z-index:50;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(9,12,31,.9);color:var(--on-dark);font:600 13px/1 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(242,162,12,.3)}
 .folio b{color:var(--amber)}
@@ -434,9 +545,9 @@ html.js .board.in{opacity:1;transform:none;transition:opacity .6s ease,transform
         <li><a href="#recoveries">Results</a></li>
         <li><a href="#michael">Michael Boland</a></li>
         <li><a href="#questions">Questions</a></li>
-        <li><a href="https://new-jersey-injury-lawyers.com/es/" lang="es" hreflang="es">Español</a></li>
       </ul>
     </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="#top" aria-current="true">EN</a><a href="https://new-jersey-injury-lawyers.com/es/" lang="es" hreflang="es">ES</a></div>
     <a class="btn btn-amber hdr-call" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>(862) 227-4030</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Mobile">
@@ -457,31 +568,76 @@ html.js .board.in{opacity:1;transform:none;transition:opacity .6s ease,transform
 <section class="hero dark" id="top" aria-labelledby="h1">
   <div class="wrap">
     <h1 id="h1"><span class="ln"><span style="--d:.15s">Hurt in a crash, a fall or at work?</span></span><span class="ln"><span style="--d:.28s"><em>Here’s what happens next.</em></span></span></h1>
-    <div class="under"><p class="lede fade" style="--d:.5s">New Jersey claims run on fixed clocks. Find yours on the board below, then tell us what happened: you can reach our team at any hour, the first conversation is free, and our fee is owed only if we recover money for you.</p>
-    <div class="ctas fade" style="--d:.6s">
-      <a class="btn btn-amber" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call (862) 227-4030</a>
-      <a class="btn btn-ghost" href="#review">Request a free case review</a>
-    </div></div>
+    <div class="under">
+      <p class="tag fade" style="--d:.42s">Newark’s injury firm. <em>Answering at any hour.</em></p>
+      <p class="lede fade" style="--d:.5s">New Jersey claims run on fixed clocks. Find yours on the board below, then tell us what happened. The first conversation is free, and our fee is owed only if we recover money for you.</p>
+      <div class="ctas fade" style="--d:.6s">
+        <a class="btn btn-amber" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call (862) 227-4030</a>
+        <a class="btn btn-ghost" href="#review">Request a free case review</a>
+      </div>
+      <dl class="stats fade" style="--d:.7s">
+        <div><dt>4.9<span aria-hidden="true">★</span></dt><dd>on Google, 34 reviews</dd></div>
+        <div><dt>24 hrs</dt><dd>our team answers</dd></div>
+        <div><dt>$0</dt><dd>up front</dd></div>
+        <div><dt>3</dt><dd>states: NJ · NY · PA</dd></div>
+      </dl>
+    </div>
+    <figure class="ticket" aria-labelledby="tk-name">
+      <div class="tk-top"><span>NJ Injury Lawyers</span><span>Admit one · Free review</span></div>
+      <div class="tk-main">
+        <picture class="tk-photo"><source type="image/webp" srcset="img/michael-360.webp 360w, img/michael-720.webp 720w" sizes="140px"><img src="img/michael-720.jpg" alt="Portrait of attorney Michael F. Boland in a dark suit and light tie" width="720" height="900" decoding="async"></picture>
+        <div class="tk-info">
+          <p class="tk-kind">Your attorney</p>
+          <p class="tk-name" id="tk-name">Michael F. Boland, Esq.</p>
+          <dl>
+            <div><dt>Licensed</dt><dd>NJ · NY · PA</dd></div>
+            <div><dt>Since</dt><dd>2015</dd></div>
+            <div><dt>Office</dt><dd>One Gateway Center</dd></div>
+            <div><dt>Fee</dt><dd>Only if we recover</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="tk-perf" aria-hidden="true"></div>
+      <div class="tk-stub"><span>Track 1 · Newark Penn side</span><a href="tel:+18622274030">(862) 227-4030</a></div>
+      <span class="tk-stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="currentColor"><textPath href="#stc">HABLAMOS ESPAÑOL · 24 HORAS ·</textPath></text><text x="60" y="67" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="22" fill="currentColor">ES</text></svg></span>
+    </figure>
 
   </div>
 </section>
+
+<aside class="ticker" aria-label="Where our cases go">
+  <div class="tk-track" id="tktrack"><div class="tk-row"><span>Superior Court of New Jersey</span><b aria-hidden="true">◆</b><span>Essex Vicinage</span><b aria-hidden="true">◆</b><span>NJ Division of Workers’ Compensation</span><b aria-hidden="true">◆</b><span>NJ Transit notice of claim</span><b aria-hidden="true">◆</b><span>Licensed in New Jersey, New York &amp; Pennsylvania</span><b aria-hidden="true">◆</b><span>U.S. District Court, E.D. Pa.</span><b aria-hidden="true">◆</b><span>Hablamos español</span><b aria-hidden="true">◆</b><span>Free consultation, 24 hours</span><b aria-hidden="true">◆</b></div><div class="tk-row" aria-hidden="true"><span>Superior Court of New Jersey</span><b aria-hidden="true">◆</b><span>Essex Vicinage</span><b aria-hidden="true">◆</b><span>NJ Division of Workers’ Compensation</span><b aria-hidden="true">◆</b><span>NJ Transit notice of claim</span><b aria-hidden="true">◆</b><span>Licensed in New Jersey, New York &amp; Pennsylvania</span><b aria-hidden="true">◆</b><span>U.S. District Court, E.D. Pa.</span><b aria-hidden="true">◆</b><span>Hablamos español</span><b aria-hidden="true">◆</b><span>Free consultation, 24 hours</span><b aria-hidden="true">◆</b></div></div>
+  <button class="tk-pause" type="button" aria-pressed="false" aria-label="Pause the moving text"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
+</aside>
 
 <section class="sec dark board-sec" aria-labelledby="dl-h">
   <div class="wrap">
     <h2 class="h2" id="dl-h">Find what happened to you. <em>See the clock that applies.</em></h2>
     <div class="board" id="deadlines">
-      <div class="bg" aria-hidden="true"><picture><source type="image/webp" srcset="img/crash-800.webp 800w, img/crash-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/crash-1600.jpg" alt="" width="1600" height="893" fetchpriority="high" decoding="async"></picture><picture><source type="image/webp" srcset="img/transit-800.webp 800w, img/transit-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/transit-1600.jpg" alt="" width="1600" height="893" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="img/steps-800.webp 800w, img/steps-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/steps-1600.jpg" alt="" width="1600" height="893" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="img/site-800.webp 800w, img/site-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/site-1600.jpg" alt="" width="1600" height="893" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="img/hospital-800.webp 800w, img/hospital-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/hospital-1600.jpg" alt="" width="1600" height="893" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="img/home-800.webp 800w, img/home-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/home-1600.jpg" alt="" width="1600" height="893" loading="lazy" decoding="async"></picture></div>
+      
       <div class="board-in">
         <div class="board-top"><span>Departures · New Jersey injury claims</span><span class="now" id="now">Answering 24 hours</span></div>
-        <div class="board-head" aria-hidden="true"><span>What happened</span><span>Clock</span><span>What to know</span><span></span></div>
-        <ul class="rows" aria-label="New Jersey deadlines by type of injury">
-          <li><a class="row" href="https://new-jersey-injury-lawyers.com/car-accidents-attorney-new-jersey/"><span class="what">Hit by a car, truck, Uber or Lyft</span><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span><span class="vh">Clock: two years.</span><span class="know">Your own PIP pays medical bills first, whoever caused it. Two years to file most injury lawsuits.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-<li><a class="row" href="https://new-jersey-injury-lawyers.com/transit-lawyers-new-jersey/"><span class="what">Hurt on an NJ Transit bus or train</span><span class="flaps" aria-hidden="true"><span class="flap">9</span><span class="flap">0</span><span class="flap sp"></span><span class="flap">D</span><span class="flap">A</span><span class="flap">Y</span><span class="flap">S</span></span><span class="vh">Clock: 90 days.</span><span class="know">NJ Transit is a public entity: a written notice of claim is generally due within 90 days.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-<li><a class="row" href="https://new-jersey-injury-lawyers.com/slip-fall-accident-lawyer-new-jersey/"><span class="what">Fell on someone else’s property</span><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span><span class="vh">Clock: two years.</span><span class="know">In stores, apartment buildings, parking lots and on sidewalks. Property of a city or town counts as a public entity.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-<li><a class="row" href="https://new-jersey-injury-lawyers.com/construction-accident-lawyer-new-jersey/"><span class="what">Hurt at work or on a job site</span><span class="flaps" aria-hidden="true"><span class="flap">C</span><span class="flap">O</span><span class="flap">M</span><span class="flap">P</span></span><span class="vh">Route: workers’ compensation.</span><span class="know">Benefits through the NJ Division of Workers’ Compensation. An outside company that caused it may be sued separately.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-<li><a class="row" href="https://new-jersey-injury-lawyers.com/medical-malpractice-lawyer-new-jersey/"><span class="what">A medical mistake</span><span class="flaps" aria-hidden="true"><span class="flap">E</span><span class="flap">A</span><span class="flap">R</span><span class="flap">L</span><span class="flap">Y</span></span><span class="vh">Clock: early in the lawsuit.</span><span class="know">An affidavit of merit from a qualified professional must be served early in the lawsuit.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-<li><a class="row" href="https://new-jersey-injury-lawyers.com/wrongful-death-lawyer-new-jersey/"><span class="what">Someone you love died</span><span class="flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">S</span><span class="flap">K</span><span class="flap sp"></span><span class="flap">U</span><span class="flap">S</span></span><span class="vh">Clock: ask us.</span><span class="know">Wrongful death claims for families. We confirm your deadline in the first call.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>
-        </ul>
+        <div class="pf">
+          <div class="pf-list">
+            <div class="board-head" aria-hidden="true"><span>What happened</span><span>Clock</span></div>
+            <ul class="rows" role="tablist" aria-orientation="vertical" aria-label="What happened to you">
+              <li role="presentation"><button class="row" type="button" role="tab" id="tab-crash" aria-controls="pn-crash" aria-selected="true" tabindex="0"><span class="what">Hit by a car, truck, Uber or Lyft</span><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span><span class="vh">Clock: two years.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+<li role="presentation"><button class="row" type="button" role="tab" id="tab-transit" aria-controls="pn-transit" aria-selected="false" tabindex="-1"><span class="what">Hurt on an NJ Transit bus or train</span><span class="flaps" aria-hidden="true"><span class="flap">9</span><span class="flap">0</span><span class="flap sp"></span><span class="flap">D</span><span class="flap">A</span><span class="flap">Y</span><span class="flap">S</span></span><span class="vh">Clock: 90 days.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+<li role="presentation"><button class="row" type="button" role="tab" id="tab-steps" aria-controls="pn-steps" aria-selected="false" tabindex="-1"><span class="what">Fell on someone else’s property</span><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span><span class="vh">Clock: two years.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+<li role="presentation"><button class="row" type="button" role="tab" id="tab-site" aria-controls="pn-site" aria-selected="false" tabindex="-1"><span class="what">Hurt at work or on a job site</span><span class="flaps" aria-hidden="true"><span class="flap">C</span><span class="flap">O</span><span class="flap">M</span><span class="flap">P</span></span><span class="vh">Route: workers’ compensation.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+<li role="presentation"><button class="row" type="button" role="tab" id="tab-hospital" aria-controls="pn-hospital" aria-selected="false" tabindex="-1"><span class="what">A medical mistake</span><span class="flaps" aria-hidden="true"><span class="flap">E</span><span class="flap">A</span><span class="flap">R</span><span class="flap">L</span><span class="flap">Y</span></span><span class="vh">Clock: early in the lawsuit.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+<li role="presentation"><button class="row" type="button" role="tab" id="tab-home" aria-controls="pn-home" aria-selected="false" tabindex="-1"><span class="what">Someone you love died</span><span class="flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">S</span><span class="flap">K</span><span class="flap sp"></span><span class="flap">U</span><span class="flap">S</span></span><span class="vh">Clock: ask us.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>
+            </ul>
+          </div>
+          <div class="pf-panels" id="pfpanels">
+            <div class="panel-b" role="tabpanel" id="pn-crash" aria-labelledby="tab-crash" tabindex="0"><div class="pb-pic"><picture><source type="image/webp" srcset="img/crash-800.webp 800w, img/crash-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/crash-1600.jpg" alt="Two cars stopped on a wet highway shoulder at night with amber hazard lights on" width="1600" height="893" fetchpriority="high" decoding="async"></picture></div><div class="pb-body"><h3>Hit by a car, truck, Uber or Lyft</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span></span><dl><div><dt>What to know</dt><dd>Your own PIP pays medical bills first, whoever caused it. Two years to file most injury lawsuits.</dd></div><div><dt>What we do first</dt><dd>We open your PIP claim, get the police report and secure video before it is erased.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/car-accidents-attorney-new-jersey/">Car accidents</a></li><li><a href="https://new-jersey-injury-lawyers.com/truck-accidents-attorney-new-jersey/">Truck accidents</a></li><li><a href="https://new-jersey-injury-lawyers.com/uber-and-lyft-accident/">Uber and Lyft accidents</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t0">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+<div class="panel-b" role="tabpanel" id="pn-transit" aria-labelledby="tab-transit" tabindex="0" hidden><div class="pb-pic"><picture><source type="image/webp" srcset="img/transit-800.webp 800w, img/transit-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/transit-1600.jpg" alt="Empty city bus interior at dusk, warm light on the seats and rain on the windows" width="1600" height="893" loading="lazy" decoding="async"></picture></div><div class="pb-body"><h3>Hurt on an NJ Transit bus or train</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">9</span><span class="flap">0</span><span class="flap sp"></span><span class="flap">D</span><span class="flap">A</span><span class="flap">Y</span><span class="flap">S</span></span></span><dl><div><dt>What to know</dt><dd>NJ Transit is a public entity: a written notice of claim is generally due within 90 days.</dd></div><div><dt>What we do first</dt><dd>We get the written notice of claim out on time, then build the case behind it.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/transit-lawyers-new-jersey/">NJ Transit accidents</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t1">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+<div class="panel-b" role="tabpanel" id="pn-steps" aria-labelledby="tab-steps" tabindex="0" hidden><div class="pb-pic"><picture><source type="image/webp" srcset="img/steps-800.webp 800w, img/steps-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/steps-1600.jpg" alt="Worn stone front steps of a brick apartment building, wet under a streetlight" width="1600" height="893" loading="lazy" decoding="async"></picture></div><div class="pb-body"><h3>Fell on someone else’s property</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">2</span><span class="flap sp"></span><span class="flap">Y</span><span class="flap">R</span><span class="flap">S</span></span></span><dl><div><dt>What to know</dt><dd>In stores, apartment buildings, parking lots and on sidewalks. Property of a city or town counts as a public entity.</dd></div><div><dt>What we do first</dt><dd>We document the conditions and identify every owner and company that may be responsible.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/slip-fall-accident-lawyer-new-jersey/">Slip and fall</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t2">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+<div class="panel-b" role="tabpanel" id="pn-site" aria-labelledby="tab-site" tabindex="0" hidden><div class="pb-pic"><picture><source type="image/webp" srcset="img/site-800.webp 800w, img/site-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/site-1600.jpg" alt="Empty construction site at dawn with scaffolding and a tower crane" width="1600" height="893" loading="lazy" decoding="async"></picture></div><div class="pb-body"><h3>Hurt at work or on a job site</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">C</span><span class="flap">O</span><span class="flap">M</span><span class="flap">P</span></span></span><dl><div><dt>What to know</dt><dd>Benefits through the NJ Division of Workers’ Compensation. An outside company that caused it may be sued separately.</dd></div><div><dt>What we do first</dt><dd>We handle the workers’ compensation claim and look for an outside contractor, driver or equipment maker who caused it.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/construction-accident-lawyer-new-jersey/">Construction accidents</a></li><li><a href="https://new-jersey-injury-lawyers.com/workers-comp-lawyer-in-nj-new-jersey/">Workers’ compensation</a></li><li><a href="https://new-jersey-injury-lawyers.com/sexual-harassment-lawyer-in-new-jersey/">Workplace sexual harassment</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t3">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+<div class="panel-b" role="tabpanel" id="pn-hospital" aria-labelledby="tab-hospital" tabindex="0" hidden><div class="pb-pic"><picture><source type="image/webp" srcset="img/hospital-800.webp 800w, img/hospital-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/hospital-1600.jpg" alt="Empty hospital corridor at night with light reflecting on the floor" width="1600" height="893" loading="lazy" decoding="async"></picture></div><div class="pb-body"><h3>A medical mistake</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">E</span><span class="flap">A</span><span class="flap">R</span><span class="flap">L</span><span class="flap">Y</span></span></span><dl><div><dt>What to know</dt><dd>An affidavit of merit from a qualified professional must be served early in the lawsuit.</dd></div><div><dt>What we do first</dt><dd>The affidavit of merit has to come early, so we start on it from the first records request.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/medical-malpractice-lawyer-new-jersey/">Medical malpractice</a></li><li><a href="https://new-jersey-injury-lawyers.com/birth-injury-lawyer-new-jersey/">Birth injury</a></li><li><a href="https://new-jersey-injury-lawyers.com/brain-injury-lawyer-new-jersey/">Brain injury</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t4">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+<div class="panel-b" role="tabpanel" id="pn-home" aria-labelledby="tab-home" tabindex="0" hidden><div class="pb-pic"><picture><source type="image/webp" srcset="img/home-800.webp 800w, img/home-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/home-1600.jpg" alt="A quiet kitchen at dusk with a cardigan over an empty chair" width="1600" height="893" loading="lazy" decoding="async"></picture></div><div class="pb-body"><h3>Someone you love died</h3><span class="pb-clock" aria-hidden="true"><span class="flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">S</span><span class="flap">K</span><span class="flap sp"></span><span class="flap">U</span><span class="flap">S</span></span></span><dl><div><dt>What to know</dt><dd>Wrongful death claims for families. We confirm your deadline in the first call.</dd></div><div><dt>What we do first</dt><dd>We confirm the family’s deadline in the first call and take the insurance companies off your hands.</dd></div></dl><ul class="pb-links" aria-label="Related practice pages"><li><a href="https://new-jersey-injury-lawyers.com/wrongful-death-lawyer-new-jersey/">Wrongful death</a></li><li><a href="https://new-jersey-injury-lawyers.com/amputations/">Amputations</a></li></ul><div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t5">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div></div></div>
+          </div>
+        </div>
         <p class="board-foot">General rules from New Jersey law. Different deadlines can apply to children and in other special situations, so have a lawyer confirm yours.</p>
       </div>
     </div>
@@ -557,22 +713,24 @@ html.js .board.in{opacity:1;transform:none;transition:opacity .6s ease,transform
   </div>
 </section>
 
-<section class="sec alt" id="michael" aria-labelledby="mb-h">
-  <div class="wrap atty">
-    <div>
-      <h2 class="name" id="mb-h">Michael F. <em>Boland</em></h2>
-      <p class="role">Founder and lead attorney</p>
-      <div class="bio">
-        <p>Michael founded New Jersey Injury Lawyers P.C. and leads its work. His degree in economics shapes how he approaches damages, the part of a case that decides what a claim is worth.</p>
-        <p>He takes time at the outset to explain how a claim proceeds, what your role will be and how long each stage typically takes, and he prepares every case as though it may be tried. <a href="https://new-jersey-injury-lawyers.com/michael-f-boland/">Read Michael’s full profile</a>.</p>
+<section class="sec dark story" id="michael" aria-labelledby="mb-h">
+  <div class="wrap">
+    <div class="st-grid">
+      <figure class="st-photo"><picture><source type="image/webp" srcset="img/michael-360.webp 360w, img/michael-720.webp 720w" sizes="(max-width:980px) 60vw, 380px"><img src="img/michael-720.jpg" alt="Michael F. Boland, founder and lead attorney" width="720" height="900" loading="lazy" decoding="async"></picture><figcaption>Michael F. Boland, Esq. · Founder and lead attorney</figcaption></figure>
+      <div class="st-copy">
+        <h2 class="h2" id="mb-h">Your options, <em>in plain terms.</em></h2>
+        <p class="st-quote">He prepares every case as though it may be tried.</p>
+        <p>Michael founded New Jersey Injury Lawyers P.C. and leads its work. His degree in economics shapes how he approaches damages, the part of a case that decides what a claim is worth. He takes time at the outset to explain how a claim proceeds, what your role will be and how long each stage typically takes. Insurers weigh whether the lawyer on the other side is ready for court, and that changes the offer.</p>
+        <p><a href="https://new-jersey-injury-lawyers.com/michael-f-boland/">Read Michael’s full profile</a></p>
       </div>
     </div>
-    <dl class="spec">
-      <div><dt>Practicing since</dt><dd>2015 · <span id="yrs"></span></dd></div>
-      <div><dt>Admitted in</dt><dd>New Jersey, New York, Pennsylvania; U.S. District Court, E.D. Pa.</dd></div>
-      <div><dt>Education</dt><dd>J.D., University of Pittsburgh School of Law · B.A. in Economics, Lock Haven University · MBA, Wharton (expected 2027)</dd></div>
-      <div><dt>Recognition</dt><dd>The National Trial Lawyers: Top 40 Under 40, 2023</dd></div>
-    </dl>
+    <ol class="tl" tabindex="0" aria-label="Michael Boland’s path">
+      <li><span class="tl-k">Lock Haven University</span><h3>B.A. in Economics</h3><p>Where the damages math starts.</p></li>
+      <li><span class="tl-k">University of Pittsburgh</span><h3>J.D., School of Law</h3><p>Admitted in New Jersey, New York and Pennsylvania, plus the U.S. District Court, E.D. Pa.</p></li>
+      <li><span class="tl-k">2015</span><h3>Begins practicing</h3><p><span id="yrs"></span> representing injured people.</p></li>
+      <li><span class="tl-k">2023</span><h3>Top 40 Under 40</h3><p>The National Trial Lawyers.</p></li>
+      <li class="now"><span class="tl-k">Today</span><h3>New Jersey Injury Lawyers P.C.</h3><p>Founder and lead attorney, Newark. Wharton MBA expected 2027.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -773,11 +931,19 @@ html.js .board.in{opacity:1;transform:none;transition:opacity .6s ease,transform
       });
     });
   }
-  // board background on hover/focus
-  var rows=d.querySelectorAll('.row'),pics=d.querySelectorAll('.board .bg picture');
-  function show(i){pics.forEach(function(p,j){p.classList.toggle('on',j===i)});rows.forEach(function(r,j){r.classList.toggle('on',j===i)})}
-  rows.forEach(function(r,i){r.addEventListener('mouseenter',function(){show(i)});r.addEventListener('focus',function(){show(i)})});
-  show(0);
+  // pathfinder tabs
+  var tabs=[].slice.call(d.querySelectorAll('.pf [role=tab]')),pns=[].slice.call(d.querySelectorAll('.panel-b'));
+  function sel(i,focus){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;pns[j].hidden=!on});if(focus)tabs[i].focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i);if(innerWidth<=980)pns[i].scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowDown'||k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n,true)}})});
+  // reserve tallest panel height
+  var pfp=d.getElementById('pfpanels');
+  function reserve(){pfp.style.minHeight='';if(innerWidth<=980)return;var cur=pns.findIndex(function(p){return!p.hidden}),mx=0;pns.forEach(function(p){p.hidden=false;p.style.position='absolute';p.style.visibility='hidden';p.style.inset='0 0 auto 0';mx=Math.max(mx,Math.ceil(p.getBoundingClientRect().height));p.style.position='';p.style.visibility='';p.style.inset=''});pns.forEach(function(p,j){p.hidden=j!==cur});pfp.style.minHeight=mx+'px'}
+  reserve();addEventListener('load',reserve);if(d.fonts)d.fonts.ready.then(reserve);addEventListener('resize',reserve);
+  // "Talk about my case" preselects the form chip
+  d.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){var r=d.getElementById(a.dataset.pick);if(r)r.checked=true})});
+  // ticker pause
+  var tkr=d.querySelector('.ticker'),tp=d.querySelector('.tk-pause');
+  tp.addEventListener('click',function(){var on=tkr.classList.toggle('paused');tp.setAttribute('aria-pressed',on);tp.setAttribute('aria-label',on?'Play the moving text':'Pause the moving text')});
   // ready sequence
   var done=false;
   var bd=d.querySelector('.board'),flipped=false;function bcheck(){if(flipped)return;var r=bd.getBoundingClientRect();if(r.top<innerHeight*.85){flipped=true;bd.classList.add('in');setTimeout(flip,350)}}

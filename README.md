@@ -80,3 +80,14 @@ Spacing tokens 8/12/16/24/32/48/64 with `clamp(64px,9vw,112px)` section padding.
 
 ## Social preview & metadata
 `og:url`, the canonical and every absolute URL point at the preview deploy (https://new-jersey-injury-lawyers.vercel.app) so Facebook and LinkedIn scrape this page and its video, not the old site. **At launch, find-and-replace `https://new-jersey-injury-lawyers.vercel.app` with `https://new-jersey-injury-lawyers.com`** in `index.html`. JSON-LD `@graph`: WebSite, WebPage, ImageObject, VideoObject, LegalService (hours, area served, founder, offer catalog), FAQPage. No review markup.
+
+## Pass 2 (Dec 6) — pushed further, with lessons from Solis & Murphy
+The Solis & Murphy redesign is the one in this series that shipped (live at solismurphylawfirm.com). What made it work, applied here:
+- **Lead with the person.** Solis opens on Karen's "attorney file." Here the hero gains a commuter-ticket card for Michael F. Boland with his real portrait (from the firm's bio page), licenses, start year, office and fee terms, plus a "Hablamos español · 24 horas" validation stamp. It overlaps the headline and the next band rather than sitting in a column.
+- **Proof right under the headline.** A stats row (4.9 on Google from 34 reviews · 24 hrs · $0 up front · NJ/NY/PA) and a pausable ticker of where cases go (Superior Court of New Jersey, Essex Vicinage, Division of Workers' Compensation, E.D. Pa., Hablamos español).
+- **Start with where you are.** The departures board is now a pathfinder: six situations as accessible tabs (arrow/Home/End) with a detail panel — the scene, the clock, what to know, what we do first, related practice pages and "Talk about my case," which preselects the matching option in the case review form. The panel area reserves its tallest state; on phones the panel scrolls into view.
+- **A story with a timeline.** Michael's section moves to a dark spread with his portrait and a five-stop path (Lock Haven economics → Pitt Law → practicing since 2015 → Top 40 Under 40, 2023 → today).
+- **Bilingual entry point.** EN | ES toggle in the header (ES goes to the firm's existing Spanish site).
+- OG video and image re-cut with the ticket card.
+
+axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: use of the bio-page portrait, the 34-review figure, and the stats wording.

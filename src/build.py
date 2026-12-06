@@ -19,8 +19,36 @@ rows=[
 def flaps(t):
   return '<span class="flaps" aria-hidden="true">'+''.join('<span class="flap sp"></span>' if c==' ' else f'<span class="flap">{c}</span>' for c in t)+'</span>'
 clockread={'2 YRS':'Clock: two years','90 DAYS':'Clock: 90 days','COMP':'Route: workers’ compensation','EARLY':'Clock: early in the lawsuit','ASK US':'Clock: ask us'}
-ROWS='\n'.join(f'<li><a class="row" href="{u}"><span class="what">{w}</span>{flaps(c)}<span class="vh">{clockread[c]}.</span><span class="know">{k}</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></a></li>' for w,c,k,u,img,alt in rows)
-BG=''.join(f'<picture><source type="image/webp" srcset="img/{img}-800.webp 800w, img/{img}-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1240px"><img src="img/{img}-1600.jpg" alt="" width="1600" height="893" {"fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""} decoding="async"></picture>' for i,(w,c,k,u,img,alt) in enumerate(rows))
+extra={
+ 'crash':("We open your PIP claim, get the police report and secure video before it is erased.",[('Car accidents','https://new-jersey-injury-lawyers.com/car-accidents-attorney-new-jersey/'),('Truck accidents','https://new-jersey-injury-lawyers.com/truck-accidents-attorney-new-jersey/'),('Uber and Lyft accidents','https://new-jersey-injury-lawyers.com/uber-and-lyft-accident/')],0),
+ 'transit':("We get the written notice of claim out on time, then build the case behind it.",[('NJ Transit accidents','https://new-jersey-injury-lawyers.com/transit-lawyers-new-jersey/')],1),
+ 'steps':("We document the conditions and identify every owner and company that may be responsible.",[('Slip and fall','https://new-jersey-injury-lawyers.com/slip-fall-accident-lawyer-new-jersey/')],2),
+ 'site':("We handle the workers’ compensation claim and look for an outside contractor, driver or equipment maker who caused it.",[('Construction accidents','https://new-jersey-injury-lawyers.com/construction-accident-lawyer-new-jersey/'),('Workers’ compensation','https://new-jersey-injury-lawyers.com/workers-comp-lawyer-in-nj-new-jersey/'),('Workplace sexual harassment','https://new-jersey-injury-lawyers.com/sexual-harassment-lawyer-in-new-jersey/')],3),
+ 'hospital':("The affidavit of merit has to come early, so we start on it from the first records request.",[('Medical malpractice','https://new-jersey-injury-lawyers.com/medical-malpractice-lawyer-new-jersey/'),('Birth injury','https://new-jersey-injury-lawyers.com/birth-injury-lawyer-new-jersey/'),('Brain injury','https://new-jersey-injury-lawyers.com/brain-injury-lawyer-new-jersey/')],4),
+ 'home':("We confirm the family’s deadline in the first call and take the insurance companies off your hands.",[('Wrongful death','https://new-jersey-injury-lawyers.com/wrongful-death-lawyer-new-jersey/'),('Amputations','https://new-jersey-injury-lawyers.com/amputations/')],5),
+}
+def tab(i,r):
+  w,c,k,u,img,alt=r
+  sel='true' if i==0 else 'false'
+  return ('<li role="presentation"><button class="row" type="button" role="tab" id="tab-%s" aria-controls="pn-%s" aria-selected="%s" tabindex="%d"><span class="what">%s</span>%s<span class="vh">%s.</span><span class="go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></li>'
+    %(img,img,sel,0 if i==0 else -1,w,flaps(c),clockread[c]))
+def panel(i,r):
+  w,c,k,u,img,alt=r
+  first,links,chip=extra[img]
+  load='fetchpriority="high"' if i==0 else 'loading="lazy"'
+  pic='<picture><source type="image/webp" srcset="img/%s-800.webp 800w, img/%s-1600.webp 1600w" sizes="(max-width:980px) 100vw, 640px"><img src="img/%s-1600.jpg" alt="%s" width="1600" height="893" %s decoding="async"></picture>'%(img,img,img,alt,load)
+  ch=''.join('<li><a href="%s">%s</a></li>'%(lu,lt) for lt,lu in links)
+  return ('<div class="panel-b" role="tabpanel" id="pn-%s" aria-labelledby="tab-%s" tabindex="0"%s>'
+    '<div class="pb-pic">%s</div>'
+    '<div class="pb-body"><h3>%s</h3><span class="pb-clock" aria-hidden="true">%s</span>'
+    '<dl><div><dt>What to know</dt><dd>%s</dd></div><div><dt>What we do first</dt><dd>%s</dd></div></dl>'
+    '<ul class="pb-links" aria-label="Related practice pages">%s</ul>'
+    '<div class="pb-cta"><a class="btn btn-amber" href="#review" data-pick="t%d">Talk about my case</a><a class="btn btn-ghost" href="tel:+18622274030">Call (862) 227-4030</a></div>'
+    '</div></div>')%(img,img,'' if i==0 else ' hidden',pic,w,flaps(c),k,first,ch,chip)
+ROWS='\n'.join(tab(i,r) for i,r in enumerate(rows))
+PANELS='\n'.join(panel(i,r) for i,r in enumerate(rows))
+BG=''
+
 faqs=[
  ('PIP is paying my medical bills. Why would I need a lawyer?','PIP covers treatment up to its limit. It does not pay for pain, lasting impairment or all of your lost income. A claim against the person who caused the crash is how those losses are recovered, and that claim has its own rules and deadline.'),
  ('Can I afford to hire an attorney?','Yes. We charge a contingency fee, which is a share of the recovery set by written agreement. You pay nothing up front, and you owe no attorney’s fee if we recover nothing.'),
@@ -50,7 +78,7 @@ ld={"@context":"https://schema.org","@graph":[
 ]}
 JL=json.dumps(ld,ensure_ascii=False).replace('</','<\\/')
 json.loads(JL.replace('<\\/','</'))
-out=src.replace('{{MARK}}',MARK).replace('{{ROWS}}',ROWS).replace('{{BOARD_BG}}',BG).replace('{{FAQ}}',FAQ).replace('{{CHIPS}}',CHIPS).replace('{{JSONLD}}',JL).replace('{{URL}}',URL)
+out=src.replace('{{MARK}}',MARK).replace('{{ROWS}}',ROWS).replace('{{BOARD_BG}}',BG).replace('{{PANELS}}',PANELS).replace('{{FAQ}}',FAQ).replace('{{CHIPS}}',CHIPS).replace('{{JSONLD}}',JL).replace('{{URL}}',URL)
 assert '{{' not in out
 open(R+'index.html','w').write(out)
 open(R+'src/mark.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{MARK}</svg>')
