@@ -26,6 +26,9 @@ async def main():
       over=await p.evaluate("""[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1&&r.width>0&&getComputedStyle(e).position!=='fixed'}).slice(0,8).map(e=>e.tagName+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right))""")
       fonts=await p.evaluate("[...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family).join(',')")
       await p.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
+      for k in range(0,40):
+        await p.evaluate(f"document.documentElement.style.scrollBehavior='auto';scrollTo(0,{k}*700)");await p.wait_for_timeout(60)
+      await p.wait_for_timeout(1500);await p.evaluate("scrollTo(0,0)")
       await p.wait_for_timeout(800)
       await p.screenshot(path=f'/tmp/claude-0/s/504036265521/scratchpad/full-{w}.png',full_page=True)
       h=await p.evaluate("document.documentElement.scrollHeight")

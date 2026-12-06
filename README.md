@@ -24,7 +24,7 @@ Scores (1–3): logo 1, distinctiveness 1, color 1, type 1, imagery 1, consisten
 Board: `/brand/`. A new mark needs a trademark search before the firm adopts it, and the firm's master logo files should replace the traced/coded versions.
 
 ## Composition
-Hero archetype **index as hero** (the departures board is the index of case types, each row linking to its practice page), page structure **chapters with full-bleed breaks**. Chosen over a full-bleed type-over-photo hero and a magazine cover because the firm's best asset is its plain-language rules, not its photos. 12-column grid; the who-pays section uses a station-line diagram, "what we do" a numbered route line, results a single oversized figure plus a ruled ledger, Michael a spec sheet.
+Hero archetype **typographic monument** (one oversized two-line question in the firm’s voice fills the first screen; the departures board lands as the next spread when it scrolls into view), page structure **magazine of spreads with a running folio** (a vertical folio on wide screens names the spread you’re in). Chosen over a full-bleed photo hero and a magazine cover, and to avoid repeating the index hero used on the previous site, because the firm's best asset is its plain-language rules, not its photos. 12-column grid; the who-pays section uses a station-line diagram, "what we do" a numbered route line, results a single oversized figure plus a ruled ledger, Michael a spec sheet.
 
 ## Audit summary (ranked)
 1. **The hero is a picture of text.** "Free consultation / No fees unless we win / Call us" is a raster image; the real H1 starts ~1,100px down. Search engines, screen readers and translation can't read the pitch.
