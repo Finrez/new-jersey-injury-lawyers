@@ -101,3 +101,12 @@ axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: u
 - **Michael:** portrait capped at 220px; quote and timeline tightened; timeline cards at 78% width.
 - Full-width stacked CTAs in "What we do"; smaller results figure and rating; tighter form card.
 - Phone page height 13,279px → 11,951px (−10%). axe-core: 0 violations at 1440 and 390; no horizontal overflow at 390 or 360; tab bar visible at the hero, mid-page and footer.
+
+## Motion + type pass (Dec 6)
+- **Serif swapped from Newsreader to Literata** (Google Fonts, OFL), across the site, brand board and OG video. Literata was drawn for long-form reading: moderate stroke contrast, open counters, a generous x-height and a sturdy true italic, so the amber italic accents hold up at small sizes and on navy. It also has more weight at display sizes, which suits a firm that should feel steady. The hero is set at optical size 72, slightly smaller with eased tracking because Literata runs wider.
+- **Scroll reveals** on every section: headings wipe up from a mask; ledes, tracks, rules, cards, FAQ rows and footer columns rise with a 90ms stagger. Michael's portrait opens from an inset clip; the Newark photo band wipes down.
+- **Count-ups:** the hero stats (4.9, 24 hrs), the $1,500,000+ figure, the ledger amounts and the Google rating count up when they come into view (screen readers get the final values).
+- **Line draws:** the "What we do" route line draws down with the numbered stops springing in; Michael's timeline draws across with dots popping; ledger rules draw left to right.
+- **Board:** switching a situation re-flips the split-flap tiles and slides the panel's photo and content in.
+- **Small touches:** the Spanish stamp thunks onto the ticket after it lands; an amber underline draws under "Answering at any hour"; the highway photo drifts with scroll on desktop; buttons lift and review cards rise on hover; FAQ answers ease open.
+- One rAF scroll handler (`getBoundingClientRect`), no IntersectionObserver. `prefers-reduced-motion` shows every final state; without JS everything is visible. axe-core: 0 violations at 1440 and 390; no overflow at 1440/390/360.
