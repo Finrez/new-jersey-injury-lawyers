@@ -103,10 +103,17 @@ axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: u
 - Phone page height 13,279px → 11,951px (−10%). axe-core: 0 violations at 1440 and 390; no horizontal overflow at 390 or 360; tab bar visible at the hero, mid-page and footer.
 
 ## Motion + type pass (Dec 6)
-- **Serif swapped from Newsreader to Literata** (Google Fonts, OFL), across the site, brand board and OG video. Literata was drawn for long-form reading: moderate stroke contrast, open counters, a generous x-height and a sturdy true italic, so the amber italic accents hold up at small sizes and on navy. It also has more weight at display sizes, which suits a firm that should feel steady. The hero is set at optical size 72, slightly smaller with eased tracking because Literata runs wider.
+- **Serif swapped from Newsreader to Besley** (Google Fonts, OFL), across the site, brand board and OG video. Besley is a Clarendon revival, the sturdy bracketed-slab serif of 19th-century railway timetables and station signs, which ties straight into the departures-board concept. It has moderate stroke contrast, open counters, a large x-height and a true italic that holds up at small sizes and in amber on navy. Newsreader (and Literata, tried briefly) are already used on several other sites in this series; Besley isn't used anywhere else.
 - **Scroll reveals** on every section: headings wipe up from a mask; ledes, tracks, rules, cards, FAQ rows and footer columns rise with a 90ms stagger. Michael's portrait opens from an inset clip; the Newark photo band wipes down.
 - **Count-ups:** the hero stats (4.9, 24 hrs), the $1,500,000+ figure, the ledger amounts and the Google rating count up when they come into view (screen readers get the final values).
 - **Line draws:** the "What we do" route line draws down with the numbered stops springing in; Michael's timeline draws across with dots popping; ledger rules draw left to right.
 - **Board:** switching a situation re-flips the split-flap tiles and slides the panel's photo and content in.
 - **Small touches:** the Spanish stamp thunks onto the ticket after it lands; an amber underline draws under "Answering at any hour"; the highway photo drifts with scroll on desktop; buttons lift and review cards rise on hover; FAQ answers ease open.
-- One rAF scroll handler (`getBoundingClientRect`), no IntersectionObserver. `prefers-reduced-motion` shows every final state; without JS everything is visible. axe-core: 0 violations at 1440 and 390; no overflow at 1440/390/360.
+- One rAF scroll handler (`getBoundingClientRect`), no IntersectionObserver. `prefers-reduced-motion` shows every final state; without JS everything is visible.
+
+## Mobile menu + tab bar (Dec 6)
+- **Menu icon:** the "Menu" text button is now a 48px round icon button (three bars, middle one shorter) that morphs into an X on an amber fill. `aria-label` switches Open/Close menu; `aria-expanded` stays in sync.
+- **Full-screen menu:** a modal dialog that opens with a circular wipe from the button. Large numbered Besley links stagger in; the call and case-review buttons, EN | ES toggle, address and hours sit at the bottom. Page scroll locks, the tab bar and folio hide, focus moves to the first link and is trapped inside, Escape and the X close it and return focus to the button, and tapping a link closes it and jumps to the section.
+- **Tab bar CTA contrast fixed:** a generic `.tabbar a` rule was overriding the amber button's text color, putting cream text on amber (about 1.9:1). The pill now renders navy on amber at 8.6:1, 16px bold, with a cream focus ring that shows against both the bar and the pill.
+- Header brand wraps to two lines under 560px so the menu button never pushes off-screen at 360px.
+- axe-core: 0 violations at 1440 and 390 (page, tab bar and open menu); no horizontal overflow at 1440/390/360.

@@ -4,7 +4,7 @@ R='/root/w/njil/'
 F=R+'fonts/'
 def ff(name,file,style='normal',w='100 900'):
   return "@font-face{font-family:'%s';src:url(data:font/ttf;base64,%s);font-style:%s;font-weight:%s}"%(name,base64.b64encode(open(F+file,'rb').read()).decode(),style,w)
-CSS=ff('Literata','Literata%5Bopsz,wght%5D.ttf')+ff('Literata','Literata-Italic%5Bopsz,wght%5D.ttf','italic')+ff('Public Sans','PublicSans%5Bwght%5D.ttf')+ff('Barlow Condensed','BarlowCondensed-SemiBold.ttf','normal','600')+ff('Barlow Condensed','BarlowCondensed-Bold.ttf','normal','700')
+CSS=ff('Besley','Besley%5Bwght%5D.ttf')+ff('Besley','Besley-Italic%5Bwght%5D.ttf','italic')+ff('Public Sans','PublicSans%5Bwght%5D.ttf')+ff('Barlow Condensed','BarlowCondensed-SemiBold.ttf','normal','600')+ff('Barlow Condensed','BarlowCondensed-Bold.ttf','normal','700')
 async def page(b,w,h=900,rm=False,path='index.html'):
   ctx=await b.new_context(viewport={'width':w,'height':h},reduced_motion='reduce' if rm else 'no-preference',device_scale_factor=1)
   p=await ctx.new_page();errs=[]
