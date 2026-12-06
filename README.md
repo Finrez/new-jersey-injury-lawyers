@@ -91,3 +91,13 @@ The Solis & Murphy redesign is the one in this series that shipped (live at soli
 - OG video and image re-cut with the ticket card.
 
 axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: use of the bio-page portrait, the 34-review figure, and the stats wording.
+
+## Mobile pass (Dec 6)
+- **Fixed:** every photo was rendering at its HTML height (no `height:auto`), so Michael's portrait stretched to ~900px tall on phones. Fixed globally.
+- **Fixed:** the deadline board's tab list pushed its grid column past the screen, cropping the detail panel and its buttons; grid children now get `min-width:0`.
+- **Hero reordered for phones:** headline → tagline → lede → Michael's ticket → stats, so the person shows up on the first or second screen. Ticket tightened (88px photo, smaller type).
+- **Deadline board:** the six situations are now a swipe row of cards (`aria-orientation` switches to horizontal) with the detail panel directly below, instead of a 600px stacked list followed by the panel. The selected card scrolls into view. Panel buttons sit side by side.
+- **Who pays first:** the horizontal station line becomes a dashed rail down each track.
+- **Michael:** portrait capped at 220px; quote and timeline tightened; timeline cards at 78% width.
+- Full-width stacked CTAs in "What we do"; smaller results figure and rating; tighter form card.
+- Phone page height 13,279px → 11,951px (−10%). axe-core: 0 violations at 1440 and 390; no horizontal overflow at 390 or 360; tab bar visible at the hero, mid-page and footer.
