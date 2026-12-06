@@ -2,7 +2,7 @@
 
 A concept homepage for [new-jersey-injury-lawyers.com](https://new-jersey-injury-lawyers.com/) (Michael F. Boland, Newark NJ), built by Finrez.
 
-**Live preview:** {{PREVIEW_URL}} · **Brand board:** {{PREVIEW_URL}}/brand/
+**Live preview:** https://new-jersey-injury-lawyers.vercel.app · **Brand board:** https://new-jersey-injury-lawyers.vercel.app/brand/
 
 ![OG preview](og/og-preview.gif)
 
@@ -79,4 +79,4 @@ Spacing tokens 8/12/16/24/32/48/64 with `clamp(64px,9vw,112px)` section padding.
 `index.html` · `img/` · `logo.svg` · `favicon.svg` · `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` · `site.webmanifest` · `brand/` · `og/` (`og-video.html`, `og-video.mp4`, `og-image.jpg`, `og-preview.gif`) · `src/` (template + build script)
 
 ## Social preview & metadata
-`og:url`, the canonical and every absolute URL point at the preview deploy ({{PREVIEW_URL}}) so Facebook and LinkedIn scrape this page and its video, not the old site. **At launch, find-and-replace `{{PREVIEW_URL}}` with `https://new-jersey-injury-lawyers.com`** in `index.html`. JSON-LD `@graph`: WebSite, WebPage, ImageObject, VideoObject, LegalService (hours, area served, founder, offer catalog), FAQPage. No review markup.
+`og:url`, the canonical and every absolute URL point at the preview deploy (https://new-jersey-injury-lawyers.vercel.app) so Facebook and LinkedIn scrape this page and its video, not the old site. **At launch, find-and-replace `https://new-jersey-injury-lawyers.vercel.app` with `https://new-jersey-injury-lawyers.com`** in `index.html`. JSON-LD `@graph`: WebSite, WebPage, ImageObject, VideoObject, LegalService (hours, area served, founder, offer catalog), FAQPage. No review markup.
