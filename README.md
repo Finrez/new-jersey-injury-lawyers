@@ -1,0 +1,82 @@
+# New Jersey Injury Lawyers P.C. — redesign proposal
+
+A concept homepage for [new-jersey-injury-lawyers.com](https://new-jersey-injury-lawyers.com/) (Michael F. Boland, Newark NJ), built by Finrez.
+
+**Live preview:** {{PREVIEW_URL}} · **Brand board:** {{PREVIEW_URL}}/brand/
+
+![OG preview](og/og-preview.gif)
+
+## Concept: Departures
+
+The firm sits beside Newark Penn Station, and New Jersey injury claims run on fixed clocks (90 days for a public entity, two years for most lawsuits). The homepage opens on a station departures board: pick what happened to you and the amber split-flap tiles show the clock that applies, with the plain-English rule beside it. Hovering a row brings up a quiet scene behind the board. The firm's existing navy and amber become the board's own colors.
+
+### Brand read and positioning
+The writing on the current site is calm, accurate and genuinely helpful (PIP, the verbal threshold, the deadline table). The look is a billboard: hero text baked into an image, NJ-map clip art, three competing forms, a chat bubble. Peers (Garces Grabler & LeBrocq, Brandon J. Broderick, Jacoby & Meyers…) all lead with a crossed-arms attorney, a giant phone number and a "$ millions" band.
+
+> **Positioning:** the calm explainer next to the billboards. Lead with "what happens next" and the deadline that applies to you, in plain English, with the phone number always one tap away.
+
+## Brand refinement (proposed refresh — not the firm's current brand)
+Scores (1–3): logo 1, distinctiveness 1, color 1, type 1, imagery 1, consistency 2, fit 1. **Tier: Refine** — keep the name, navy + amber and the Newark address; replace the clip-art scales and four unrelated fonts.
+
+- **A · Departures (used on the site):** amber "NJ" split-flap tile mark; Gateway navy #0F1430, signal amber #F2A20C, amber ink #8A5300, paper #F5F1E8; Newsreader + Public Sans + Barlow Condensed.
+- **B · Gateway Seal:** a faithful cleanup — even-stroke scales in a round seal, navy #1E2257.
+
+Board: `/brand/`. A new mark needs a trademark search before the firm adopts it, and the firm's master logo files should replace the traced/coded versions.
+
+## Composition
+Hero archetype **index as hero** (the departures board is the index of case types, each row linking to its practice page), page structure **chapters with full-bleed breaks**. Chosen over a full-bleed type-over-photo hero and a magazine cover because the firm's best asset is its plain-language rules, not its photos. 12-column grid; the who-pays section uses a station-line diagram, "what we do" a numbered route line, results a single oversized figure plus a ruled ledger, Michael a spec sheet.
+
+## Audit summary (ranked)
+1. **The hero is a picture of text.** "Free consultation / No fees unless we win / Call us" is a raster image; the real H1 starts ~1,100px down. Search engines, screen readers and translation can't read the pitch.
+2. **Six dead "Learn More" links.** Every case card on the homepage links to `#`; nav parents "Vehicular Accidents" and "Catastrophic Injury" are `href="#"` too.
+3. **Every page renders both the English and Spanish footers and three or four copies of the contact form**, with scrambled labels ("Name Text Paragraph", "Last Name Text") and a visible decoy field. Visitors see a field with a junk label above the real one.
+4. Two FAQ blocks on the homepage; the second is generic third-person filler that repeats the first.
+5. "Attorney Advertising / no aspect approved by the Supreme Court of NJ" appears on the attorney page but not on the homepage, which shows case results. Confirm with counsel.
+6. Public email is a Gmail address; the PMB in the address reads as a virtual office. Consider a domain email.
+7. "All Right Reserved" typo; footer "Nombre" link points to the sitemap; TikTok handle reads `njinjuyrylaw` (confirm).
+8. Inner pages (e.g. car accidents) are generic filler ("You are not the only one who gets into an accident") compared with the strong homepage copy.
+9. Hero imagery is stock (lawyer with client, man kneeling by a wreck).
+10. Four unrelated font families (Lato, Roboto, Lustria, DM Sans) and two navies.
+
+## What's in the redesign
+- Departures board hero with live Newark time, split-flap animation, hover/focus scenes and links to each practice page.
+- Who pays first: PIP vs. limitation on lawsuit as two tracks, the three threshold categories as tags, shared-fault and venue rules.
+- What we do (three steps from the firm's own copy), results (with the co-counsel disclosure kept), Michael F. Boland spec sheet (years computed from 2015), Google rating and reviews, Newark office, six FAQs (FAQPage schema matches), and a three-step case review form (demo handler).
+- Mobile tab bar: NJ tile, Call, Deadlines, Questions, Free review — scroll-spy selected states, rises in after load.
+- Attorney Advertising disclaimer in the footer; Spanish links throughout.
+
+## FLORA images (generated concept art — approve or replace before launch)
+Model Nano Banana 2.1 (`t2i-elote-gateway`), 2K. Generated off-canvas in the workspace's existing Brothers Car Service project because the workspace is at its project limit: https://app.flora.ai/projects/ns703hx00ydd4ngdq0arm211s58kc2nv
+
+| File | Use | Prompt summary |
+|---|---|---|
+| `img/crash-*` | Board row 1 | Two cars on a wet highway shoulder at night, amber hazards (garbled road signs blurred) |
+| `img/transit-*` | Board row 2 | Empty city bus interior at blue hour |
+| `img/steps-*` | Board row 3 | Worn stone apartment steps under a streetlight |
+| `img/site-*` | Board row 4 | Empty construction site at dawn |
+| `img/hospital-*` | Board row 5 | Empty hospital corridor at night |
+| `img/home-*` | Board row 6 | Quiet kitchen, cardigan over an empty chair |
+| `img/interchange-*` | Chapter break, OG background | Highway ramps in the rain, taillight trails |
+| `img/platform-*` | Office band | Empty commuter platform at blue hour (generic, not Newark Penn) |
+| `brand/img/flora-mark-*` | Concept B explorations | Symbol-only scales seal / gateway balance |
+
+None of these depict the firm's clients, cases or premises. ($0.876 total.)
+
+## Pattern references (Mobbin, structure only)
+Complex Law (hero in the visitor's situation; call vs. claim-online as two paths), metic. (numbered FAQ with a direct-contact line), Notion (ruled accordion), HoneyBook (stepped inquiry form).
+
+## Spacing, type & performance
+Spacing tokens 8/12/16/24/32/48/64 with `clamp(64px,9vw,112px)` section padding. Body 1.65 line height, display 1.0–1.06, labels .1em tracking. Contrast: amber on navy 8.6:1, paper on navy 16.0:1, amber ink on paper 5.6:1, muted on paper-2 6.2:1. axe-core (WCAG 2.2 AA + best practice): **0 violations** at 1440 and 390 on the site and brand board. No horizontal overflow at 1440/390/360. Hero image preloaded (WebP 800/1600); other images lazy-loaded. One rAF scroll handler; reduced motion shows the final state.
+
+## Notes before launch
+- Confirm the facts as published: 4.9 / 34 Google reviews, results list, Top 40 Under 40 (2023), Wharton MBA expected 2027.
+- Add a real portrait of Michael if he wants one (the page works without it).
+- The case review form is a demo; wire it to the firm's intake (and keep the "no attorney-client relationship" line).
+- The NJ split-flap mark and palette are a proposed refresh; trademark search first.
+- Attorney advertising wording should be reviewed by the firm.
+
+## Files
+`index.html` · `img/` · `logo.svg` · `favicon.svg` · `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` · `site.webmanifest` · `brand/` · `og/` (`og-video.html`, `og-video.mp4`, `og-image.jpg`, `og-preview.gif`) · `src/` (template + build script)
+
+## Social preview & metadata
+`og:url`, the canonical and every absolute URL point at the preview deploy ({{PREVIEW_URL}}) so Facebook and LinkedIn scrape this page and its video, not the old site. **At launch, find-and-replace `{{PREVIEW_URL}}` with `https://new-jersey-injury-lawyers.com`** in `index.html`. JSON-LD `@graph`: WebSite, WebPage, ImageObject, VideoObject, LegalService (hours, area served, founder, offer catalog), FAQPage. No review markup.
