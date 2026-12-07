@@ -19,6 +19,20 @@
       });
     });
   }
+  // hero mini board: cycle the lit row
+  var mini=d.querySelector('.mini');
+  if(mini){var mrs=[].slice.call(mini.querySelectorAll('.mr')),mi=0,mp=false,n2=d.getElementById('now2');
+    function mtime(){try{n2.textContent='Newark '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(new Date())}catch(e){}}
+    mtime();setInterval(mtime,30000);
+    function mon(i){mrs[mi].classList.remove('on');mi=i;mrs[mi].classList.add('on')}
+    mrs[0].classList.add('on');
+    function mstep(){if(mp||d.hidden)return;var r=mini.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.height)return;mon((mi+1)%mrs.length);flip(mrs[mi])}
+    mini.addEventListener('mouseover',function(e){var a=e.target.closest('.mr');mp=true;if(a&&a!==mrs[mi])mon(mrs.indexOf(a))});
+    mini.addEventListener('mouseleave',function(){mp=false});
+    mini.addEventListener('focusin',function(e){var a=e.target.closest('.mr');mp=true;if(a)mon(mrs.indexOf(a))});
+    mini.addEventListener('focusout',function(){mp=false});
+    if(!rm)setTimeout(function(){setInterval(mstep,2800)},3000);
+  }
   if(d.querySelector('.pf')){
   // pathfinder tabs
   var tabs=[].slice.call(d.querySelectorAll('.pf [role=tab]')),pns=[].slice.call(d.querySelectorAll('.panel-b'));

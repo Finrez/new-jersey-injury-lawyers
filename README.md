@@ -140,3 +140,15 @@ The redesign now covers the full English site at the live URLs: 13 practice page
 - The menu content scrolls in its own area under the top bar: a hairline draws under the header, and items fade out under a soft mask as they pass beneath it. The brand and close button stay fixed above.
 - Wordmark keeps "Injury Lawyers" together on phones ("New Jersey / Injury Lawyers") in the header and footer.
 - Fixed: the top strip wrapped into columns at 360px; links now stay on one line.
+
+## Hero pass 3: Concourse (Dec 6)
+- **Homepage hero is now two columns on desktop.** The headline, tagline, lede, calls to action and stats sit on the left. On the right is a live "Departures · Your clock" board listing all six situations with their split-flap clocks and the current Newark time. Every 2.8 seconds the next row lights up (an amber bar and tint) and its tiles re-flip. Cycling pauses on hover or focus, stops when the board is off-screen, and is off with reduced motion. Each row links to its practice page.
+- Michael's ticket now rests on the board's tactile "platform edge" strip, tilted, with the Spanish stamp moved to its lower corner.
+- **Cinematic backdrop:** the highway-interchange photo sits behind the right side, faded into navy, with a slow settle-in zoom on load.
+- Headline sized down slightly (78px max) so the calls to action and stats land above the fold at 1440×900.
+- **Phones:** the board becomes a single-row flip display between the lede and the ticket, cycling through the six situations.
+- **Applied everywhere the hero is used:**
+  - All 19 inner-page heroes get the same backdrop treatment, using the station-platform photo.
+  - The OG image, video and preview GIF were re-rendered with the new board styling.
+  - The pricing proposal screenshots were refreshed.
+- axe-core: 0 violations at 1440 and 390; no horizontal overflow at 1440/390/360.

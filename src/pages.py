@@ -314,6 +314,7 @@ for p in PRACTICE:
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (ids[i], s[0]) for i, s in enumerate(secs)) + ('<li><a href="#faq">Questions</a></li>' if p['faqs'] else '')
     art = ''.join('<section class="art-sec" id="%s" aria-labelledby="%s-h"><h2 id="%s-h">%s</h2>%s</section>' % (ids[i], ids[i], ids[i], s[0], ''.join(block(b) for b in s[1])) for i, s in enumerate(secs))
     body = f'''<section class="hero ph dark" id="top" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><picture><source type="image/webp" srcset="../img/platform-800.webp 800w, ../img/platform-1600.webp 1600w" sizes="(max-width:980px) 100vw, 62vw"><img src="../img/platform-1600.jpg" alt="" width="1600" height="893" decoding="async"></picture></div>
   <div class="wrap ph-grid">
     <div>
       {{{{CRUMBS}}}}
@@ -340,7 +341,7 @@ for p in PRACTICE:
 
 def simple_hero(h1, lede, aside, crumbs_name, ctas=True):
     c = '<div class="ctas fade" style="--d:.45s"><a class="btn btn-amber" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call (862) 227-4030</a><a class="btn btn-ghost" href="#review">Request a free case review</a></div>' if ctas else ''
-    return f'''<section class="hero ph dark" id="top" aria-labelledby="h1"><div class="wrap ph-grid"><div>{{{{CRUMBS}}}}{h1lines(h1)}<p class="lede fade" style="--d:.35s">{lede}</p>{c}</div>{aside}</div></section>'''
+    return f'''<section class="hero ph dark" id="top" aria-labelledby="h1"><div class="hero-bg" aria-hidden="true"><picture><source type="image/webp" srcset="../img/platform-800.webp 800w, ../img/platform-1600.webp 1600w" sizes="(max-width:980px) 100vw, 62vw"><img src="../img/platform-1600.jpg" alt="" width="1600" height="893" decoding="async"></picture></div><div class="wrap ph-grid"><div>{{{{CRUMBS}}}}{h1lines(h1)}<p class="lede fade" style="--d:.35s">{lede}</p>{c}</div>{aside}</div></section>'''
 
 def article(secs):
     ids = ['s%d' % (i + 1) for i in range(len(secs))]

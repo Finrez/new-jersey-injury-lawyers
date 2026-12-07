@@ -78,7 +78,9 @@ ld={"@context":"https://schema.org","@graph":[
 ]}
 JL=json.dumps(ld,ensure_ascii=False).replace('</','<\\/')
 json.loads(JL.replace('<\\/','</'))
-out=src.replace('{{MARK}}',MARK).replace('{{ROWS}}',ROWS).replace('{{BOARD_BG}}',BG).replace('{{PANELS}}',PANELS).replace('{{FAQ}}',FAQ).replace('{{CHIPS}}',CHIPS).replace('{{JSONLD}}',JL).replace('{{URL}}',URL)
+MINI_LABELS=['Car, truck or rideshare','NJ Transit bus or train','A fall on someone’s property','Hurt at work','A medical mistake','A loved one died']
+MINI='\n        '.join('<li><a class="mr" href="%s"><span class="w">%s</span>%s<span class="vh">. %s.</span></a></li>'%(r[3],MINI_LABELS[i],flaps(r[1]),clockread[r[1]]) for i,r in enumerate(rows))
+out=src.replace('{{MINI}}',MINI).replace('{{MARK}}',MARK).replace('{{ROWS}}',ROWS).replace('{{BOARD_BG}}',BG).replace('{{PANELS}}',PANELS).replace('{{FAQ}}',FAQ).replace('{{CHIPS}}',CHIPS).replace('{{JSONLD}}',JL).replace('{{URL}}',URL)
 assert '{{' not in out
 open(R+'index.html','w').write(out)
 open(R+'src/mark.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{MARK}</svg>')
