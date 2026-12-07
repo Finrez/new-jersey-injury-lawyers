@@ -153,3 +153,9 @@ The redesign now covers the full English site at the live URLs: 13 practice page
   - The OG image, video and preview GIF were re-rendered with the new board styling.
   - The pricing proposal screenshots were refreshed.
 - axe-core: 0 violations at 1440 and 390; no horizontal overflow at 1440/390/360.
+
+## Header polish (Dec 6, later)
+- **Wordmark:** line spacing opened (1.05 → 1.22) with 3px above "P.C. · Newark", so descenders in "Jersey" and "Injury" no longer touch the line below. Applies to the header and footer.
+- **Top strip:** the phone number and the Spanish/address links now slide down and fade in on load, staggered. An amber underline then draws under the phone number. Reduced motion shows the final state.
+- **Hero:** removed the stats grid (4.9 · 24 hrs · $0 · 3 states). The rating appears in the reviews section and the other points are in the ticket and lede.
+- **Breadcrumbs:** every crumb, separator and the current page now share one centered line (the current page sat higher than the links before). Checked on all 19 inner pages at 1440 and 390; each crumb row also lines up with its page's headline.

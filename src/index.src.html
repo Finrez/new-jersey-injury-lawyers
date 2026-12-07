@@ -85,8 +85,8 @@ header.site{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--
 header.site .wrap{display:flex;align-items:center;gap:var(--s4);min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-dark);margin-right:auto;min-height:44px}
 .brand svg{width:40px;height:40px;flex:none}
-.brand b{font:600 19px/1.05 var(--serif);letter-spacing:-.01em;display:block;white-space:nowrap}
-.brand small{display:block;font:600 12px/1.2 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--amber)}
+.brand b{font:600 19px/1.22 var(--serif);letter-spacing:-.01em;display:block;white-space:nowrap}
+.brand small{display:block;margin-top:3px;font:600 12px/1.2 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--amber)}
 nav.main ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
 nav.main a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;font-size:15px;border-radius:6px;color:var(--on-dark)}
 nav.main a:hover{background:rgba(245,241,232,.08)}
@@ -643,11 +643,17 @@ html.js .hero .fade{opacity:0;transform:translateY(16px)}
 html.js .board{opacity:0;transform:translateY(24px) scale(.985)}
 html.js header.site .wrap>*{opacity:0}
 html.ready header.site .wrap>*{opacity:1;transition:opacity .5s ease}
+html.js .strip .wrap>*{opacity:0;transform:translateY(-12px)}
+html.ready .strip .wrap>*{opacity:1;transform:none;transition:opacity .5s ease .05s,transform .6s cubic-bezier(.2,.8,.2,1) .05s}
+html.ready .strip .wrap>ul{transition-delay:.16s}
+.strip .wrap>a{position:relative}
+.strip .wrap>a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--amber);transform:scaleX(0);transform-origin:left}
+html.ready .strip .wrap>a::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.4,0,.2,1) .7s}
 html.ready .hero h1 .ln>span{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 html.ready .hero .fade{opacity:1;transform:none;transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s)}
 html.js .board.in{opacity:1;transform:none;transition:opacity .6s ease,transform .9s var(--spring)}
 @media (prefers-reduced-motion:reduce){
-  html.js .hero h1 .ln>span,html.js .hero .fade,html.js .board,html.js .folio,html.js header.site .wrap>*{transform:none!important;opacity:1!important;transition:none!important}
+  html.js .hero h1 .ln>span,html.js .hero .fade,html.js .board,html.js .folio,html.js header.site .wrap>*,html.js .strip .wrap>*,html.js .strip .wrap>a::after{transform:none!important;opacity:1!important;transition:none!important}
   html.js .tabbar,html.js .tabbar>*{transform:none!important;opacity:1!important;transition:none!important}
   .board .bg picture{transition:none}
 }
@@ -781,12 +787,6 @@ html.ready .mini.fade{transform:none}
         <a class="btn btn-amber" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call (862) 227-4030</a>
         <a class="btn btn-ghost" href="#review">Request a free case review</a>
       </div>
-      <dl class="stats fade" style="--d:.7s">
-        <div><dt><span class="n" data-count="4.9">4.9</span><span aria-hidden="true">★</span></dt><dd>on Google, 34 reviews</dd></div>
-        <div><dt><span class="n" data-count="24" data-suf=" hrs">24 hrs</span></dt><dd>our team answers</dd></div>
-        <div><dt>$0</dt><dd>up front</dd></div>
-        <div><dt>3</dt><dd>states: NJ · NY · PA</dd></div>
-      </dl>
     </div>
     <div class="hero-side">
     <div class="mini fade" style="--d:.55s">

@@ -39,7 +39,10 @@ INNER_CSS = r'''
 .hero.ph{min-height:0;padding:clamp(28px,4vw,48px) 0 clamp(56px,7vw,96px)}
 .ph .ph-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:end}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s5);padding:0;font:600 13px/1.2 var(--board);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--on-dark-2)}
+.crumbs ol{align-items:center}
+.crumbs li{display:inline-flex;align-items:center;min-height:24px;line-height:1}
 .crumbs li+li::before{content:"/";margin-right:6px;color:rgba(245,241,232,.4)}
+.crumbs [aria-current]{color:var(--on-dark-2)}
 .crumbs a{color:var(--on-dark);text-decoration:none;display:inline-flex;min-height:24px;align-items:center}
 .crumbs a:hover{color:var(--amber)}
 .hero.ph h1{font:500 clamp(38px,5.4vw,82px)/1.04 var(--serif);letter-spacing:-.025em}
