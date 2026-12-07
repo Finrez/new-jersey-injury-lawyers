@@ -228,7 +228,6 @@ def tabbar(r, qid):
     q = '#' + qid if qid else r + 'faqs/'
     spy = ' data-spy="%s"' % qid if qid else ''
     return f'''<nav class="tabbar" aria-label="Quick actions">
-  <a class="tb-logo" href="{r or './'}" aria-label="Home"><svg aria-hidden="true"><use href="#mark"/></svg></a>
   <a class="tb" href="tel:+18622274030"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
   <a class="tb" href="{r}#deadlines"><svg aria-hidden="true"><use href="#i-clock"/></svg>Deadlines</a>
   <a class="tb" href="{q}"{spy}><svg aria-hidden="true"><use href="#i-q"/></svg>Questions</a>

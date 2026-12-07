@@ -597,8 +597,6 @@ html.ready .hero .tag em{background-size:100% 2px;transition:background-size .9s
   footer.site .cols>div:first-child{grid-column:1/-1}
   .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;z-index:60;background:rgba(15,20,48,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:8px;gap:4px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(242,162,12,.25)}
   .tabbar a{color:var(--on-dark);text-decoration:none}
-  .tabbar .tb-logo{width:44px;height:44px;display:grid;place-items:center;flex:none}
-  .tabbar .tb-logo svg{width:38px;height:38px}
   .tabbar .tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:12px;font:600 12px/1 var(--sans);position:relative}
   .tabbar .tb svg{width:20px;height:20px}
   .tabbar .tb.on{background:rgba(255,255,255,.1)}
@@ -637,7 +635,7 @@ html.ready .hero .tag em{background-size:100% 2px;transition:background-size .9s
   .office ul.places{columns:2}
 }
 .tabbar .pill .y{display:none}
-@media (max-width:430px){.tabbar .pill .x{display:none}.tabbar .pill .y{display:inline}}
+@media (max-width:370px){.tabbar .pill .x{display:none}.tabbar .pill .y{display:inline}}
 
 /* load sequence */
 html.js .hero h1 .ln>span{transform:translateY(105%)}
@@ -1097,7 +1095,6 @@ html.ready .mini.fade{transform:none}
 </footer>
 
 <nav class="tabbar" aria-label="Quick actions">
-  <a class="tb-logo" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#mark"/></svg></a>
   <a class="tb" href="tel:+18622274030"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
   <a class="tb" href="#deadlines" data-spy="deadlines"><svg aria-hidden="true"><use href="#i-clock"/></svg>Deadlines</a>
   <a class="tb" href="#questions" data-spy="questions"><svg aria-hidden="true"><use href="#i-q"/></svg>Questions</a>

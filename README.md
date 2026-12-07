@@ -115,6 +115,7 @@ axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: u
 - **Menu icon:** the "Menu" text button is now a 48px round icon button (three bars, middle one shorter) that morphs into an X on an amber fill. `aria-label` switches Open/Close menu; `aria-expanded` stays in sync.
 - **Full-screen menu:** a modal dialog that opens with a circular wipe from the button. Large numbered Besley links stagger in; the call and case-review buttons, EN | ES toggle, address and hours sit at the bottom. Page scroll locks, the tab bar and folio hide, focus moves to the first link and is trapped inside, Escape and the X close it and return focus to the button, and tapping a link closes it and jumps to the section.
 - **Tab bar CTA contrast fixed:** a generic `.tabbar a` rule was overriding the amber button's text color, putting cream text on amber (about 1.9:1). The pill now renders navy on amber at 8.6:1, 16px bold, with a cream focus ring that shows against both the bar and the pill.
+- Tab bar (later pass): logo removed since it is already in the header; Call · Deadlines · Questions + "Free review" pill, which now keeps its full label down to 371px.
 - Header brand wraps to two lines under 560px so the menu button never pushes off-screen at 360px.
 - axe-core: 0 violations at 1440 and 390 (page, tab bar and open menu); no horizontal overflow at 1440/390/360.
 
