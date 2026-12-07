@@ -117,3 +117,20 @@ axe-core: 0 violations at 1440 and 390 after this pass. Confirm with the firm: u
 - **Tab bar CTA contrast fixed:** a generic `.tabbar a` rule was overriding the amber button's text color, putting cream text on amber (about 1.9:1). The pill now renders navy on amber at 8.6:1, 16px bold, with a cream focus ring that shows against both the bar and the pill.
 - Header brand wraps to two lines under 560px so the menu button never pushes off-screen at 360px.
 - axe-core: 0 violations at 1440 and 390 (page, tab bar and open menu); no horizontal overflow at 1440/390/360.
+
+## Inner pages (pass 5)
+
+The redesign now covers the full English site at the live URLs: 13 practice pages, About, Michael F. Boland, Case results, Reviews, FAQs and Contact (`/<slug>/index.html`). All pages share `assets/site.css` and `assets/site.js` (homepage-only features are guarded).
+
+- **Practice template.** Dark hero with a "departures card" (scene photo, split-flap clock, what to know / what we do first), a sticky "On this page" rail that becomes swipe chips on phones, typed content blocks (checklists, numbered route steps, damages cards, clock cards), FAQ accordion, an "other cases and their clocks" board, and the case-review form with the matching case type preselected.
+- **Hubs.** Results ledger with count-ups and the disclaimer; reviews wall (4.9 from 34 Google reviews); FAQ page with the two clocks; contact cards; Michael's profile with credentials.
+- Each page has its own title, description, canonical, breadcrumbs and JSON-LD (WebPage, BreadcrumbList, FAQPage where relevant).
+- Spanish pages, privacy, terms, scholarship and blog still link to the live site.
+- Build: `python3 src/build.py URL && python3 src/pages.py URL`. Checked with axe-core (0 violations on the sampled pages at 1440 and 390) and for horizontal overflow at 1440/390/360 on all 20 pages.
+
+### Content left out of the redesign (needs the firm's review)
+- **Medical malpractice:** the live page gives conflicting limitation periods (three years vs two years / one year from discovery), misuses "reinstatement" and says malpractice can bring criminal charges. The redesign uses the general two-year rule with a discovery-rule note.
+- **Brain injury:** contradictory statements and an outdated 2022 VA rating table were dropped.
+- **Truck accidents:** "cost to bring a lawsuit" dollar ranges were dropped as unsupported.
+- **Sexual harassment:** the 1998/2000 date confusion was removed.
+- **Wrongful death:** the eligible-claimant list was replaced with the FAQ's statement that the personal representative brings the claim.
