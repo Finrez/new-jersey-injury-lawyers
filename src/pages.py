@@ -204,14 +204,14 @@ def header(r):
   <div class="wrap">
     <a class="brand" href="{r or './'}" aria-label="New Jersey Injury Lawyers P.C., home">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      <span><b>New Jersey Injury Lawyers</b><small>P.C. · Newark</small></span>
+      <span><b>New Jersey <span class="nw">Injury Lawyers</span></b><small>P.C. · Newark</small></span>
     </a>
     <nav class="main" aria-label="Main"><ul>{''.join('<li><a href="%s">%s</a></li>' % (u, t) for t, u in nav)}</ul></nav>
     <div class="lang" role="group" aria-label="Language"><a href="#top" aria-current="true">EN</a><a href="{LIVE}es/" lang="es" hreflang="es">ES</a></div>
     <a class="btn btn-amber hdr-call" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>(862) 227-4030</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-      <nav aria-label="Mobile"><ol class="menu-list">{''.join('<li><a href="%s"><span class="mn">%02d</span>%s</a></li>' % (u, i + 1, t) for i, (t, u) in enumerate(menu))}</ol></nav>
+      <div class="menu-in"><nav aria-label="Mobile"><ol class="menu-list">{''.join('<li><a href="%s"><span class="mn">%02d</span>%s</a></li>' % (u, i + 1, t) for i, (t, u) in enumerate(menu))}</ol></nav>
       <div class="menu-foot">
         <a class="btn btn-amber" href="tel:+18622274030"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call (862) 227-4030</a>
         <a class="btn btn-ghost" href="#review">Request a free case review</a>
@@ -219,7 +219,7 @@ def header(r):
           <div class="lang lang-m" role="group" aria-label="Language"><a href="#top" aria-current="true">EN</a><a href="{LIVE}es/" lang="es" hreflang="es">ES</a></div>
           <p>One Gateway Center, Newark<br>Open 24 hours · Free consultation</p>
         </div>
-      </div>
+      </div></div>
     </div>
   </div>
 </header>'''

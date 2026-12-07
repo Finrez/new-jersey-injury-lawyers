@@ -134,3 +134,9 @@ The redesign now covers the full English site at the live URLs: 13 practice page
 - **Truck accidents:** "cost to bring a lawsuit" dollar ranges were dropped as unsupported.
 - **Sexual harassment:** the 1998/2000 date confusion was removed.
 - **Wrongful death:** the eligible-claimant list was replaced with the FAQ's statement that the personal representative brings the claim.
+
+## Menu motion + wordmark (Dec 6)
+- Every item in the full-screen menu now animates in on its own: links rise in a 50ms stagger, each divider draws left to right and each number slides in after its link. The call button, case-review button and language/address row follow in sequence. On close, items fade out quickly with no delay.
+- The menu content scrolls in its own area under the top bar: a hairline draws under the header, and items fade out under a soft mask as they pass beneath it. The brand and close button stay fixed above.
+- Wordmark keeps "Injury Lawyers" together on phones ("New Jersey / Injury Lawyers") in the header and footer.
+- Fixed: the top strip wrapped into columns at 360px; links now stay on one line.
